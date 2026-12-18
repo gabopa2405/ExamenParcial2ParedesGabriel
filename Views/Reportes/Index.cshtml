@@ -1,0 +1,50 @@
+@model PrimeVideo.Models.ReportesViewModel
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h1>Reportes del Catálogo</h1>
+
+<hr />
+
+<h3>Reporte A. Distribución del catálogo</h3>
+<table class="table table-bordered" style="max-width: 500px;">
+    <thead>
+        <tr>
+            <th>Tipo de Contenido</th>
+            <th>Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.DistribucionPorTipo)
+        {
+            <tr>
+                <td>@item.TipoContenido</td>
+                <td>@item.Cantidad</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<h3>Reporte B. Años con mayor cantidad de contenido</h3>
+<table class="table table-bordered" style="max-width: 500px;">
+    <thead>
+        <tr>
+            <th>Año de Lanzamiento</th>
+            <th>Cantidad Registrada</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.TopAnios)
+        {
+            <tr>
+                <td>@item.Anio</td>
+                <td>@item.Cantidad</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
